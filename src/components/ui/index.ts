@@ -9,6 +9,7 @@ export {
   CardTitle,
 } from "./card";
 export { CodeBlock } from "./code-block";
+export { CodeInput } from "./code-input";
 export { DiffLine, diffLineVariants } from "./diff-line";
 export { Navbar, NavbarBrand, NavbarContent, NavbarItem } from "./navbar";
 export { ScoreRing } from "./score-ring";
