@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  Badge,
   Button,
   Card,
   CardContent,
@@ -84,7 +83,7 @@ function Home() {
                 shame_leaderboard
               </h2>
             </div>
-            <Badge tone="neutral">view all</Badge>
+            <Button variant="ghost">view all</Button>
           </div>
 
           <Card>
