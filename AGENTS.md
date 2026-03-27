@@ -6,23 +6,43 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # Regras do Projeto
 
-- Framework: Next.js (sempre usar a versao mais recente disponivel no bootstrap).
-- Estrutura: manter codigo de aplicacao no diretorio `src/`.
-- Roteamento: App Router (`src/app`).
-- Estilizacao: Tailwind CSS.
-- Lint/Format: Biome como ferramenta unica.
-- Identacao: 2 espacos (`indentStyle: space`, `indentWidth: 2`).
-- Integracao Tailwind/Biome: manter suporte a diretivas CSS do Tailwind (PostCSS), evitando alertas de `at-rules` desconhecidas.
-- Home: `src/app/page.tsx` deve permanecer totalmente em branco (sem conteudo renderizado).
-- Componentes UI genericos: implementar em `src/components/ui` para reuso entre paginas.
-- Variantes de componentes: usar `tailwind-variants` quando houver variacoes reais de estilo/estado.
-- Merge de classes utilitarias: usar `tailwind-merge` (via utilitario `cn`).
-- Tipagem de componentes: sempre estender propriedades nativas dos elementos HTML no TypeScript.
-- Exports: usar apenas named exports, nunca default exports.
-- Blocos UI adicionais aprovados: manter componentes reutilizaveis para `CodeBlock`, `DiffLine`, `Navbar`, `ScoreRing` e `TableRow` em `src/components/ui`.
-- Componentes com comportamento devem usar primitivos do Base UI quando aplicavel (ex.: `Toggle`).
-- `CodeBlock` deve usar `shiki` no servidor com tema `vesper` (server component).
-- Padronizacao futura: para novos componentes com comportamento, priorizar primitivos Base UI (ex.: `Switch`, `Popover`, `Tooltip`, `Dialog`, `Select`).
-- Design tokens: nao usar variaveis CSS diretamente nos componentes; usar classes do Tailwind baseadas em tokens de `@theme`.
-- Classes CSS: nao usar interpolacao de string para unir classes; usar sempre `tailwind-merge` via utilitario `cn`.
-- Manutencao deste arquivo: registrar aqui novas regras/instrucoes de desenvolvimento sempre que forem definidas.
+## Stack Principal
+- Framework: Next.js (sempre usar a versão mais recente disponível no bootstrap)
+- Estrutura: manter código de aplicação no diretório `src/`
+- Roteamento: App Router (`src/app`)
+- Estilização: Tailwind CSS v4 com tokens via `@theme`
+- Lint/Format: Biome como ferramenta única
+- Identação: 2 espaços (`indentStyle: space`, `indentWidth: 2`)
+
+## Componentes UI
+- Local: implementar em `src/components/ui` para reuso entre páginas
+- Variantes: usar `tailwind-variants` quando houver variações reais de estilo/estado
+- Merge de classes: usar `tailwind-merge` via utilitário `cn` (com clsx)
+- Tipagem: sempre estender propriedades nativas dos elementos HTML no TypeScript
+- Exports: usar apenas named exports, nunca default exports
+
+## Componentes de Exibição vs Input
+- **CodeBlock**: componente server-side para exibição de código estático usando Shiki (tema vesper)
+- **CodeInput**: componente client-side para input/edição de código com highlight em tempo real usando PrismJS
+- Usar CodeBlock para exibir snippets, resultados de análise, exemplos
+- Usar CodeInput para áreas onde o usuário digita código
+
+## Componentes Comportamentais
+- Componentes com comportamento (Toggle, Switch, Popover, Dialog, etc.) devem usar primitivos do Base UI (`@base-ui/react`)
+- Padronização: priorizar primitivos Base UI para novos componentes interativos
+
+## Design Tokens
+- Não usar variáveis CSS diretamente nos componentes
+- Usar classes do Tailwind baseadas em tokens de `@theme` (ex: `bg-bg-base`, `text-fg-primary`, `border-border-default`, `accent-green`, status colors)
+- Tokens definidos em `src/app/globals.css` na diretiva `@theme`
+
+## Classes CSS
+- Não usar interpolação de string para unir classes
+- Usar sempre `tailwind-merge` via utilitário `cn`
+
+## Integrations
+- Tailwind/Biome: manter suporte a diretivas CSS do Tailwind (PostCSS), evitando alertas de `at-rules` desconhecidas
+
+## Manutenção
+- Este arquivo deve ser atualizado sempre que novas regras/instruções de desenvolvimento forem definidas
+- Documentar decisões de design e padrões adoptados
