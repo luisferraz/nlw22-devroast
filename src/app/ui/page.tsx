@@ -1,21 +1,12 @@
-"use client";
-
-import { useState } from "react";
 import {
   Badge,
   Button,
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
   CodeBlock,
-  CodeBlockBody,
-  CodeBlockCode,
-  CodeBlockHeader,
-  CodeBlockMeta,
-  CodeBlockTitle,
   DiffLine,
   Navbar,
   NavbarBrand,
@@ -24,12 +15,10 @@ import {
   ScoreRing,
   TableCell,
   TableRow,
-  Toggle,
 } from "@/components/ui";
+import { ToggleDemo } from "./_components/toggle-demo";
 
 export default function UiPage() {
-  const [isPressed, setIsPressed] = useState(false);
-
   return (
     <main className="min-h-screen bg-zinc-950 px-6 py-10 text-zinc-100">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
@@ -73,43 +62,31 @@ export default function UiPage() {
         <Card>
           <CardHeader>
             <CardTitle>Toggle</CardTitle>
-            <CardDescription>Exemplo com estado controlado</CardDescription>
+            <CardDescription>
+              Exemplo com estado controlado via Base UI
+            </CardDescription>
           </CardHeader>
-          <CardContent className="flex items-center gap-3">
-            <Toggle
-              pressed={isPressed}
-              onClick={() => setIsPressed((prev) => !prev)}
-            >
-              {isPressed ? "On" : "Off"}
-            </Toggle>
-            <span className="text-sm text-zinc-400">
-              Estado atual: {isPressed ? "ativo" : "inativo"}
-            </span>
+          <CardContent className="flex flex-wrap items-center gap-3">
+            <ToggleDemo />
           </CardContent>
-          <CardFooter>
-            <Button variant="secondary" onClick={() => setIsPressed(false)}>
-              Resetar
-            </Button>
-          </CardFooter>
         </Card>
 
         <Card>
           <CardHeader>
             <CardTitle>Code Block</CardTitle>
-            <CardDescription>Bloco de codigo com cabecalho</CardDescription>
+            <CardDescription>
+              Bloco de codigo server-side com Shiki (vesper)
+            </CardDescription>
           </CardHeader>
           <CardContent>
-            <CodeBlock>
-              <CodeBlockHeader>
-                <CodeBlockTitle>src/lib/utils.ts</CodeBlockTitle>
-                <CodeBlockMeta>TypeScript</CodeBlockMeta>
-              </CodeBlockHeader>
-              <CodeBlockBody>
-                <CodeBlockCode>{`export function cn(...classes: string[]) {
+            <CodeBlock
+              code={`export function cn(...classes: string[]) {
   return classes.filter(Boolean).join(" ")
-}`}</CodeBlockCode>
-              </CodeBlockBody>
-            </CodeBlock>
+}`}
+              lang="typescript"
+              meta="TypeScript"
+              title="src/lib/utils.ts"
+            />
           </CardContent>
         </Card>
 
