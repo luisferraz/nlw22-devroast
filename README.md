@@ -1,34 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# devroast
 
-## Getting Started
+> Paste your code. Get roasted.
 
-First, run the development server:
+Uma aplicação web para analisar código e gerar feedback automático — compitativo, irônico e direto ao ponto. Desenvolvida durante o evento **NLW22** da Rocketseat.
+
+## 🚀 Como executar
 
 ```bash
+# Instale as dependências
+npm install
+
+# Inicie o servidor de desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000) no seu navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Stack
 
-## Learn More
+- **Next.js 16** — Framework React com App Router
+- **React 19** — Biblioteca de interface de usuário
+- **Tailwind CSS v4** — Framework de estilização
+- **Shiki** — Syntax highlighting server-side
+- **PrismJS** — Syntax highlighting client-side
+- **Base UI** — Componentes headless acessíveis
+- **Biome** — Linting e formatação de código
 
-To learn more about Next.js, take a look at the following resources:
+## 📱 Funcionalidades
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Editor de código com highlight em tempo real
+- Análise automática de código
+- Leaderboard de códigos mais "assustadores"
+- Interface escura com tokens semânticos Tailwind
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📸 Screenshots
 
-## Deploy on Vercel
+<!-- TODO: Adicionar screenshot da homepage -->
+<!-- TODO: Adicionar screenshot do editor de código -->
+<!-- TODO: Adicionar screenshot do leaderboard -->
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📄 Licença
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
+
+---
+
+Feito com 💚 durante o NLW22 da Rocketseat
