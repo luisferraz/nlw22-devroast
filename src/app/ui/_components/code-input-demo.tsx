@@ -10,9 +10,7 @@ function CodeInputDemo() {
 }`,
   );
 
-  return (
-    <CodeInput value={code} onChange={setCode} language="javascript" />
-  );
+  return <CodeInput value={code} onChange={setCode} language="javascript" />;
 }
 
 export { CodeInputDemo };

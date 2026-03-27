@@ -16,8 +16,8 @@ import {
   TableCell,
   TableRow,
 } from "@/components/ui";
-import { ToggleDemo } from "./_components/toggle-demo";
 import { CodeInputDemo } from "./_components/code-input-demo";
+import { ToggleDemo } from "./_components/toggle-demo";
 
 export default function UiPage() {
   return (
