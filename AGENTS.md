@@ -22,4 +22,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Blocos UI adicionais aprovados: manter componentes reutilizaveis para `CodeBlock`, `DiffLine`, `Navbar`, `ScoreRing` e `TableRow` em `src/components/ui`.
 - Componentes com comportamento devem usar primitivos do Base UI quando aplicavel (ex.: `Toggle`).
 - `CodeBlock` deve usar `shiki` no servidor com tema `vesper` (server component).
+- Padronizacao futura: para novos componentes com comportamento, priorizar primitivos Base UI (ex.: `Switch`, `Popover`, `Tooltip`, `Dialog`, `Select`).
+- Design tokens: nao usar variaveis CSS diretamente nos componentes; usar classes do Tailwind baseadas em tokens de `@theme`.
+- Classes CSS: nao usar interpolacao de string para unir classes; usar sempre `tailwind-merge` via utilitario `cn`.
 - Manutencao deste arquivo: registrar aqui novas regras/instrucoes de desenvolvimento sempre que forem definidas.
