@@ -8,14 +8,7 @@ export {
   CardHeader,
   CardTitle,
 } from "./card";
-export {
-  CodeBlock,
-  CodeBlockBody,
-  CodeBlockCode,
-  CodeBlockHeader,
-  CodeBlockMeta,
-  CodeBlockTitle,
-} from "./code-block";
+export { CodeBlock } from "./code-block";
 export { DiffLine, diffLineVariants } from "./diff-line";
 export { Navbar, NavbarBrand, NavbarContent, NavbarItem } from "./navbar";
 export { ScoreRing } from "./score-ring";

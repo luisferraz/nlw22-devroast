@@ -1,11 +1,35 @@
+import { toJsxRuntime } from "hast-util-to-jsx-runtime";
 import type * as React from "react";
+import { Fragment, jsx, jsxs } from "react/jsx-runtime";
+import { codeToHast } from "shiki";
 import { cn } from "@/lib/utils";
 
-type DivProps = React.ComponentProps<"div">;
-type PreProps = React.ComponentProps<"pre">;
-type CodeProps = React.ComponentProps<"code">;
+type CodeBlockProps = React.ComponentProps<"div"> & {
+  code: string;
+  lang?: string;
+  title?: string;
+  meta?: string;
+};
 
-function CodeBlock({ className, ...props }: DivProps) {
+async function CodeBlock({
+  className,
+  code,
+  lang = "typescript",
+  title,
+  meta,
+  ...props
+}: CodeBlockProps) {
+  const hast = await codeToHast(code, {
+    lang,
+    theme: "vesper",
+  });
+
+  const highlightedCode = toJsxRuntime(hast, {
+    Fragment,
+    jsx,
+    jsxs,
+  });
+
   return (
     <div
       className={cn(
@@ -13,61 +37,20 @@ function CodeBlock({ className, ...props }: DivProps) {
         className,
       )}
       {...props}
-    />
+    >
+      {title || meta ? (
+        <div className="flex min-h-10 items-center justify-between border-b border-zinc-800 px-4 py-2">
+          <div className="font-mono text-xs font-medium text-zinc-200">
+            {title}
+          </div>
+          <div className="font-mono text-xs text-zinc-500">{meta}</div>
+        </div>
+      ) : null}
+      <div className="code-block-shiki overflow-x-auto px-4 py-4">
+        {highlightedCode}
+      </div>
+    </div>
   );
 }
 
-function CodeBlockHeader({ className, ...props }: DivProps) {
-  return (
-    <div
-      className={cn(
-        "flex min-h-10 items-center justify-between border-b border-zinc-800 px-4 py-2",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function CodeBlockTitle({ className, ...props }: DivProps) {
-  return (
-    <div
-      className={cn("font-mono text-xs font-medium text-zinc-200", className)}
-      {...props}
-    />
-  );
-}
-
-function CodeBlockMeta({ className, ...props }: DivProps) {
-  return (
-    <div
-      className={cn("font-mono text-xs text-zinc-500", className)}
-      {...props}
-    />
-  );
-}
-
-function CodeBlockBody({ className, ...props }: PreProps) {
-  return (
-    <pre
-      className={cn(
-        "overflow-x-auto px-4 py-4 font-mono text-sm leading-relaxed text-zinc-200",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function CodeBlockCode({ className, ...props }: CodeProps) {
-  return <code className={cn("font-mono", className)} {...props} />;
-}
-
-export {
-  CodeBlock,
-  CodeBlockBody,
-  CodeBlockCode,
-  CodeBlockHeader,
-  CodeBlockMeta,
-  CodeBlockTitle,
-};
+export { CodeBlock };
