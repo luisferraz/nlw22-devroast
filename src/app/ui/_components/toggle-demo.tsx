@@ -11,7 +11,7 @@ function ToggleDemo() {
       <Toggle pressed={isPressed} onPressedChange={setIsPressed}>
         {isPressed ? "On" : "Off"}
       </Toggle>
-      <span className="text-sm text-zinc-400">
+      <span className="text-sm text-fg-muted">
         Estado atual: {isPressed ? "ativo" : "inativo"}
       </span>
       <Button variant="secondary" onClick={() => setIsPressed(false)}>

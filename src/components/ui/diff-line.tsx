@@ -6,9 +6,9 @@ const diffLineVariants = tv({
   base: "flex w-full items-center gap-3 px-4 py-2 font-mono text-sm",
   variants: {
     tone: {
-      added: "bg-emerald-950/30 text-emerald-200",
-      removed: "bg-red-950/30 text-red-200",
-      context: "text-zinc-300",
+      added: "bg-status-added-bg/30 text-status-added-fg",
+      removed: "bg-status-removed-bg/30 text-status-removed-fg",
+      context: "text-fg-secondary",
     },
   },
   defaultVariants: {
@@ -36,9 +36,9 @@ function DiffLine({
 
   return (
     <div className={cn(diffLineVariants({ tone }), className)} {...props}>
-      <span className="w-6 text-zinc-500">{resolvedPrefix}</span>
+      <span className="w-6 text-fg-subtle">{resolvedPrefix}</span>
       {typeof lineNumber === "number" ? (
-        <span className="w-10 text-right text-zinc-600">{lineNumber}</span>
+        <span className="w-10 text-right text-fg-dim">{lineNumber}</span>
       ) : null}
       <span className="min-w-0 flex-1 truncate">{children}</span>
     </div>

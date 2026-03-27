@@ -6,10 +6,13 @@ const badgeVariants = tv({
   base: "inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium",
   variants: {
     tone: {
-      critical: "border-red-900 bg-red-950 text-red-300",
-      warning: "border-amber-900 bg-amber-950 text-amber-300",
-      good: "border-emerald-900 bg-emerald-950 text-emerald-300",
-      neutral: "border-zinc-800 bg-zinc-900 text-zinc-300",
+      critical:
+        "border-status-danger-border bg-status-danger-bg text-status-danger-fg",
+      warning:
+        "border-status-warning-border bg-status-warning-bg text-status-warning-fg",
+      good: "border-status-good-border bg-status-good-bg text-status-good-fg",
+      neutral:
+        "border-status-neutral-border bg-status-neutral-bg text-status-neutral-fg",
     },
   },
   defaultVariants: {

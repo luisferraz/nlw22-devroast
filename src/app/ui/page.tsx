@@ -20,14 +20,14 @@ import { ToggleDemo } from "./_components/toggle-demo";
 
 export default function UiPage() {
   return (
-    <main className="min-h-screen bg-zinc-950 px-6 py-10 text-zinc-100">
+    <main className="min-h-screen bg-bg-base px-6 py-10 text-fg-primary">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
         <header className="flex flex-col gap-2">
-          <p className="text-xs uppercase tracking-[0.2em] text-emerald-400">
+          <p className="text-xs uppercase tracking-[0.2em] text-accent-green">
             Componentes UI
           </p>
           <h1 className="text-3xl font-semibold">Pagina de verificacao</h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-fg-muted">
             Preview dos componentes genericos em `src/components/ui`.
           </p>
         </header>
@@ -116,8 +116,8 @@ export default function UiPage() {
           <CardContent>
             <Navbar>
               <NavbarBrand>
-                <span className="text-emerald-400">{"//"}</span>
-                <span className="text-zinc-100">devroast</span>
+                <span className="text-accent-green">{"//"}</span>
+                <span className="text-fg-primary">devroast</span>
               </NavbarBrand>
               <NavbarContent>
                 <NavbarItem>Leaderboard</NavbarItem>
@@ -145,16 +145,16 @@ export default function UiPage() {
               Linha e celulas para tabelas flexiveis
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-0 rounded-md border border-zinc-800 p-0">
+          <CardContent className="space-y-0 rounded-md border border-border-default p-0">
             <TableRow tone="muted">
-              <TableCell width={48} className="text-zinc-500">
+              <TableCell width={48} className="text-fg-subtle">
                 #
               </TableCell>
-              <TableCell width={80} className="text-zinc-500">
+              <TableCell width={80} className="text-fg-subtle">
                 Score
               </TableCell>
-              <TableCell className="text-zinc-500">Snippet</TableCell>
-              <TableCell width={110} className="text-zinc-500">
+              <TableCell className="text-fg-subtle">Snippet</TableCell>
+              <TableCell width={110} className="text-fg-subtle">
                 Lang
               </TableCell>
             </TableRow>

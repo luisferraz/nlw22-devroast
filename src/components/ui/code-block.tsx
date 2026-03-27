@@ -33,17 +33,17 @@ async function CodeBlock({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950",
+        "overflow-hidden rounded-lg border border-border-default bg-bg-base",
         className,
       )}
       {...props}
     >
       {title || meta ? (
-        <div className="flex min-h-10 items-center justify-between border-b border-zinc-800 px-4 py-2">
-          <div className="font-mono text-xs font-medium text-zinc-200">
+        <div className="flex min-h-10 items-center justify-between border-b border-border-default px-4 py-2">
+          <div className="font-mono text-xs font-medium text-fg-secondary">
             {title}
           </div>
-          <div className="font-mono text-xs text-zinc-500">{meta}</div>
+          <div className="font-mono text-xs text-fg-subtle">{meta}</div>
         </div>
       ) : null}
       <div className="code-block-shiki overflow-x-auto px-4 py-4">

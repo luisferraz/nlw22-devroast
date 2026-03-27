@@ -7,7 +7,7 @@ function Navbar({ className, ...props }: DivProps) {
   return (
     <div
       className={cn(
-        "flex h-14 w-full items-center gap-3 border-b border-zinc-800 bg-zinc-950 px-4",
+        "flex h-14 w-full items-center gap-3 border-b border-border-default bg-bg-base px-4",
         className,
       )}
       {...props}
@@ -34,7 +34,7 @@ function NavbarContent({ className, ...props }: DivProps) {
 }
 
 function NavbarItem({ className, ...props }: DivProps) {
-  return <div className={cn("text-sm text-zinc-400", className)} {...props} />;
+  return <div className={cn("text-sm text-fg-muted", className)} {...props} />;
 }
 
 export { Navbar, NavbarBrand, NavbarContent, NavbarItem };

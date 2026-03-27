@@ -1,1 +1,42 @@
 @import "tailwindcss";
+
+@theme {
+  --color-bg-base: #0a0a0a;
+  --color-bg-surface: #111111;
+  --color-bg-elevated: #18181b;
+
+  --color-fg-primary: #fafafa;
+  --color-fg-secondary: #d4d4d8;
+  --color-fg-muted: #a1a1aa;
+  --color-fg-subtle: #71717a;
+  --color-fg-dim: #52525b;
+
+  --color-border-default: #27272a;
+
+  --color-accent-green: #10b981;
+  --color-accent-green-hover: #34d399;
+  --color-accent-green-contrast: #0a0a0a;
+  --color-accent-green-soft-bg: #052e2b;
+  --color-accent-green-soft-border: #064e3b;
+
+  --color-status-danger-bg: #450a0a;
+  --color-status-danger-border: #7f1d1d;
+  --color-status-danger-fg: #fca5a5;
+
+  --color-status-warning-bg: #451a03;
+  --color-status-warning-border: #78350f;
+  --color-status-warning-fg: #fcd34d;
+
+  --color-status-good-bg: #052e16;
+  --color-status-good-border: #14532d;
+  --color-status-good-fg: #6ee7b7;
+
+  --color-status-neutral-bg: #18181b;
+  --color-status-neutral-border: #27272a;
+  --color-status-neutral-fg: #d4d4d8;
+
+  --color-status-added-bg: #052e16;
+  --color-status-added-fg: #bbf7d0;
+  --color-status-removed-bg: #450a0a;
+  --color-status-removed-fg: #fecaca;
+}

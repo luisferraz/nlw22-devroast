@@ -7,7 +7,7 @@ function Card({ className, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        "rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-100",
+        "rounded-lg border border-border-default bg-bg-base text-fg-primary",
         className,
       )}
       {...props}
@@ -24,14 +24,14 @@ function CardHeader({ className, ...props }: CardProps) {
 function CardTitle({ className, ...props }: CardProps) {
   return (
     <div
-      className={cn("text-sm font-semibold text-zinc-100", className)}
+      className={cn("text-sm font-semibold text-fg-primary", className)}
       {...props}
     />
   );
 }
 
 function CardDescription({ className, ...props }: CardProps) {
-  return <div className={cn("text-sm text-zinc-400", className)} {...props} />;
+  return <div className={cn("text-sm text-fg-muted", className)} {...props} />;
 }
 
 function CardContent({ className, ...props }: CardProps) {

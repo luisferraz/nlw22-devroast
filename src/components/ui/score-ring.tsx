@@ -39,7 +39,7 @@ function ScoreRing({
       <svg className="-rotate-90" height={size} width={size}>
         <title>{label ?? "Score ring"}</title>
         <circle
-          className="stroke-zinc-800"
+          className="stroke-border-default"
           cx={size / 2}
           cy={size / 2}
           fill="none"
@@ -47,7 +47,7 @@ function ScoreRing({
           strokeWidth={strokeWidth}
         />
         <circle
-          className="stroke-emerald-500"
+          className="stroke-accent-green"
           cx={size / 2}
           cy={size / 2}
           fill="none"
@@ -61,10 +61,10 @@ function ScoreRing({
 
       {showLabel ? (
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-mono text-3xl font-semibold text-zinc-100">
+          <span className="font-mono text-3xl font-semibold text-fg-primary">
             {Math.round(ratio * 100)}
           </span>
-          <span className="text-xs uppercase tracking-[0.16em] text-zinc-500">
+          <span className="text-xs uppercase tracking-[0.16em] text-fg-subtle">
             {label ?? "score"}
           </span>
         </div>

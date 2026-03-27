@@ -3,12 +3,12 @@ import { tv, type VariantProps } from "tailwind-variants";
 import { cn } from "@/lib/utils";
 
 const tableRowVariants = tv({
-  base: "flex w-full items-center gap-4 border-b border-zinc-800 px-5 py-4",
+  base: "flex w-full items-center gap-4 border-b border-border-default px-5 py-4",
   variants: {
     tone: {
       default: "bg-transparent",
-      muted: "bg-zinc-950/60",
-      interactive: "transition-colors hover:bg-zinc-900/80",
+      muted: "bg-bg-base/60",
+      interactive: "transition-colors hover:bg-bg-elevated/80",
     },
   },
   defaultVariants: {
@@ -34,7 +34,7 @@ function TableCell({ className, width = "fill", ...props }: TableCellProps) {
 
   return (
     <div
-      className={cn(widthClass, "text-sm text-zinc-200", className)}
+      className={cn(widthClass, "text-sm text-fg-secondary", className)}
       style={width === "fill" ? undefined : { width }}
       {...props}
     />
