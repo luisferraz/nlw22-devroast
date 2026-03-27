@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   Badge,
   Button,
@@ -6,13 +9,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  CodeBlock,
+  CodeInput,
   TableCell,
   TableRow,
   Toggle,
 } from "@/components/ui";
 
-const sampleCode = `function calculateTotal(items) {
+const defaultCode = `function calculateTotal(items) {
   let total = 0
   for (const item of items) {
     total += item.price
@@ -30,6 +33,8 @@ const sampleCode = `function calculateTotal(items) {
 }`;
 
 function Home() {
+  const [code, setCode] = useState(defaultCode);
+
   return (
     <main className="px-6 pb-16 pt-16">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
@@ -46,11 +51,10 @@ function Home() {
         </section>
 
         <section className="mx-auto w-full max-w-4xl">
-          <CodeBlock
-            code={sampleCode}
-            lang="javascript"
-            meta="JavaScript"
-            title="new-code-snippet.js"
+          <CodeInput
+            value={code}
+            onChange={(value) => setCode(value)}
+            language="javascript"
           />
         </section>
 
