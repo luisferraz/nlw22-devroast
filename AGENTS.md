@@ -20,4 +20,6 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - Tipagem de componentes: sempre estender propriedades nativas dos elementos HTML no TypeScript.
 - Exports: usar apenas named exports, nunca default exports.
 - Blocos UI adicionais aprovados: manter componentes reutilizaveis para `CodeBlock`, `DiffLine`, `Navbar`, `ScoreRing` e `TableRow` em `src/components/ui`.
+- Componentes com comportamento devem usar primitivos do Base UI quando aplicavel (ex.: `Toggle`).
+- `CodeBlock` deve usar `shiki` no servidor com tema `vesper` (server component).
 - Manutencao deste arquivo: registrar aqui novas regras/instrucoes de desenvolvimento sempre que forem definidas.
